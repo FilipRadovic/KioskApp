@@ -1,0 +1,12 @@
+query Merchant($merchantId: ID!) {
+    merchant(id: $merchantId) {
+        id
+        businessName
+        branding {
+            logoUrl
+            coverUrl
+            buttonBgColor
+            buttonTextColor
+        }
+    }
+}

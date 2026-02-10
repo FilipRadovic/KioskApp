@@ -1,0 +1,23 @@
+query Menus($merchantId: ID!) {
+    menus(merchantId: $merchantId) {
+        items {
+            id
+            name
+            order
+            categories {
+                id
+                name
+                order
+                enabled
+                menuItems {
+                    id
+                    name
+                    description
+                    imageUrl
+                    price
+                    enabled
+                }
+            }
+        }
+    }
+}

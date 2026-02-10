@@ -1,3 +1,9 @@
 <resources>
-    <string name="app_name">KioskApp</string>
+    <string name="app_name">Kiosk</string>
+    <string name="price_placeholder">$%1$s</string>
+    <string name="add_to_order">Add to Order</string>
+    <string name="price_na">Price NA</string>
+    <string name="na">NA</string>
+    <string name="image_unavailable">Unavailable</string>
+    <string name="all_menus">All Menus</string>
 </resources>

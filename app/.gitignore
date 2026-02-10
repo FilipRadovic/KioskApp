@@ -1,1 +1,14 @@
-/build
+# Gradle files
+.gradle/
+build/
+
+# Kotlin generated files
+.kotlin/
+kotlin-daemon-*.log
+
+# IDE files
+.idea/
+*.iml
+
+# Local configuration (API keys, SDK paths)
+local.properties

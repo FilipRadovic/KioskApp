@@ -1,0 +1,82 @@
+package com.frcoding.kioskapp.presentation.components
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.frcoding.kioskapp.presentation.util.toComposeColorOrNull
+
+@Composable
+fun KioskMenuCategoriesRow(
+    categories: List<String>,
+    selectedIndex: Int,
+    selectedBgColor: String?,
+    selectedTextColor: String?,
+    onCategorySelected: (Int) -> Unit
+) {
+    val selectedBg = selectedBgColor
+        ?.toComposeColorOrNull()
+        ?: MaterialTheme.colorScheme.primary
+
+    val selectedText = selectedTextColor
+        ?.toComposeColorOrNull()
+        ?: MaterialTheme.colorScheme.onPrimary
+
+    LazyRow(
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        itemsIndexed(categories) { index, category ->
+            val isSelected = index == selectedIndex
+
+            Card(
+                modifier = Modifier
+                    .height(38.dp)
+                    .clickable { onCategorySelected(index) },
+                shape = RoundedCornerShape(18.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = if (isSelected) selectedBg
+                    else MaterialTheme.colorScheme.surface
+                )
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(horizontal = 20.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = category,
+                        color = if (isSelected) selectedText
+                        else MaterialTheme.colorScheme.onSurface
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+@Preview
+fun KioskMenuCategoriesRowPreview() {
+    KioskMenuCategoriesRow(
+        categories = listOf("Burgers", "Sandwiches", "Pizzas"),
+        selectedIndex = 1,
+        selectedBgColor = "#FF5722",
+        selectedTextColor = "#FFFFFF",
+        onCategorySelected = {}
+    )
+}

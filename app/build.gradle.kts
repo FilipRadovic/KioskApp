@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.apollo)
 }
 
 android {
@@ -56,4 +57,19 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
+
+    implementation(libs.jetbrains.compose.navigation)
+    implementation(libs.apollo.runtime)
+    implementation(libs.bundles.koin.common)
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network.ktor)
+    implementation(libs.okhttp.logging.interceptor)
+}
+
+apollo {
+    service("service") {
+        packageName.set("com.frcoding.kioskapp.graphql")
+
+        mapScalar("NonNegativeInt", "kotlin.Int")
+    }
 }
